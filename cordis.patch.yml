@@ -1,0 +1,10 @@
+# dsh-memory-footer bundle patch
+#
+# Installed through the official CLI:
+#   dsh plugin --profile web add <npm | git | link:...>
+# The command reconciles `dsh.profile.bundles` and, seeing `dsh.bundle.patch`
+# in package.json, appends `dsh-memory-footer` to the bundle stack. The profile
+# boot then merges this patch (a single `insert` of the plugin row).
+- insert:
+    - id: memory-footer
+      name: 'dsh-memory-footer'
