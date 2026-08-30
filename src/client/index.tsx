@@ -23,8 +23,8 @@ interface MemoryFooterActionProps {
   sessionId?: string
 }
 
-/** Pop geometry: left-anchored to the conversation area, 70vh tall. */
-interface PopPos { left: number; width: number; top: number; height: number }
+/** Pop geometry: left-anchored to the conversation area, bottom-anchored & content-sized (grows upward), capped at maxHeight. */
+interface PopPos { left: number; width: number; bottom: number; maxHeight: number }
 
 const actionStyle: React.CSSProperties = { position: 'relative' }
 
@@ -111,11 +111,13 @@ function measurePop(wrap: HTMLElement): PopPos {
   if (colRect === null || colRect.right - colRect.left <= 0) colRect = { left: 0, right: vw }
   const left = colRect.left + 8
   const width = Math.max(200, colRect.right - colRect.left - 16)
-  const desiredHeight = Math.round(vh * 0.7)
-  const maxHeight = Math.max(120, chipRect.top - 6 - 8)
-  const height = Math.min(desiredHeight, maxHeight)
-  const top = chipRect.top - 6 - height
-  return { left, width, top, height }
+  // Bottom-anchor: the panel's bottom edge sits 6px above the chip and grows upward.
+  // Content-sized (no fixed 70vh), so a short/one-line diff renders as a short panel.
+  const bottom = vh - chipRect.top + 6
+  // Ceiling: never taller than 70vh, and never over the viewport top.
+  const availAbove = chipRect.top - 6 - 8
+  const maxHeight = Math.max(120, Math.min(Math.round(vh * 0.7), availAbove))
+  return { left, width, bottom, maxHeight }
 }
 
 function MemoryFooterAction(props: MemoryFooterActionProps): React.ReactElement | null {
@@ -202,10 +204,11 @@ function MemoryFooterAction(props: MemoryFooterActionProps): React.ReactElement 
         position: 'fixed',
         left: state.pos.left,
         width: state.pos.width,
-        top: state.pos.top,
-        height: state.pos.height,
+        bottom: state.pos.bottom,
+        maxHeight: state.pos.maxHeight,
+        height: 'auto',
+        top: 'auto',
         right: 'auto',
-        bottom: 'auto',
         zIndex: 60,
         display: 'flex',
         flexDirection: 'column',

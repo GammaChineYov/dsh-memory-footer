@@ -8,7 +8,7 @@ The "memory" watched is the harness memory directory (`$DSH_HOME/memory/*.md`, t
 
 - **Per-turn badge**: `▸ 记忆：+N -M` appended to the closing message's action row, next to the feedback button. `+N` = lines added, `-M` = lines removed across memory files that turn; colored with the theme's success/error tokens (dark-mode safe).
 - **Expandable diff panel** (click the badge):
-  - Opens **upward**, spanning the **full conversation-area width** and **~70% of the viewport height**, left-aligned to the conversation column (measured via `[data-slot="conversation"]`, so it never collides with the app's own sidebars or the floating right panel).
+  - Opens **upward**, spanning the **full conversation-area width** and is **content-sized** (bottom-anchored, grows upward, capped at ~70% of the viewport height), left-aligned to the conversation column (measured via `[data-slot="conversation"]`, so it never collides with the app's own sidebars or the floating right panel).
   - Styled after the official `edit` tool's `DiffBlock`: code-block surface, monospace rows, bold file headers, `- ` / `+ ` prefixes, `└ +A -R · N 个文件` footer.
   - Scrollable body (vertical) with no soft-wrapping (horizontal scroll, like the official diff).
   - Follows the button on scroll/resize while open.
