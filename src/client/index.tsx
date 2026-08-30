@@ -64,6 +64,10 @@ const diffStyle: React.CSSProperties = {
 
 const bodyStyle: React.CSSProperties = {
   flex: '1 1 auto',
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'flex-start',
+  alignItems: 'stretch',
   minHeight: 0,
   padding: '10px 12px',
   overflow: 'auto',
@@ -72,7 +76,7 @@ const bodyStyle: React.CSSProperties = {
   lineHeight: 22,
 }
 
-const lineStyle: React.CSSProperties = { minHeight: 22, whiteSpace: 'pre' }
+const lineStyle: React.CSSProperties = { display: 'block', flex: '0 0 auto', minHeight: 22, whiteSpace: 'pre' }
 const pathStyle: React.CSSProperties = { ...lineStyle, fontWeight: 600, color: 'var(--dsw-alias-label-primary, inherit)' }
 const delStyle: React.CSSProperties = { ...lineStyle, color: 'var(--dsw-alias-state-error-primary, #dc2626)' }
 const addStyle: React.CSSProperties = { ...lineStyle, color: 'var(--dsw-alias-state-success-primary, #16a34a)' }
